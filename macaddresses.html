@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>WiFi Device & MAC Manager</title>
+    <title>WiFi Device & MAC Manager v4.0</title>
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,31 +13,32 @@
     
     <style>
         :root {
-            --bg-deep: #0b0d14;
-            --bg-card: rgba(20, 25, 38, 0.85);
-            --bg-card-hover: rgba(28, 35, 52, 0.95);
-            --bg-modal: #131824;
-            --bg-input: #0a0d14;
+            --bg-deep: #080a10;
+            --bg-card: rgba(18, 23, 36, 0.85);
+            --bg-card-hover: rgba(26, 33, 50, 0.95);
+            --bg-modal: #111622;
+            --bg-input: #090c13;
             --accent-gold: #c5a059;
-            --accent-gold-light: #e5c178;
+            --accent-gold-light: #e8c682;
             --accent-gold-glow: rgba(197, 160, 89, 0.25);
-            --border-subtle: rgba(197, 160, 89, 0.2);
-            --border-highlight: rgba(197, 160, 89, 0.4);
-            --text-main: #f1f5f9;
+            --accent-cyan: #38bdf8;
+            --border-subtle: rgba(197, 160, 89, 0.22);
+            --border-highlight: rgba(197, 160, 89, 0.5);
+            --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --status-paid-bg: rgba(16, 185, 129, 0.15);
+            --status-paid-bg: rgba(16, 185, 129, 0.14);
             --status-paid-text: #34d399;
-            --status-paid-border: rgba(16, 185, 129, 0.3);
-            --status-due-bg: rgba(239, 68, 68, 0.15);
+            --status-paid-border: rgba(16, 185, 129, 0.35);
+            --status-due-bg: rgba(239, 68, 68, 0.14);
             --status-due-text: #f87171;
-            --status-due-border: rgba(239, 68, 68, 0.3);
-            --status-warning-bg: rgba(245, 158, 11, 0.15);
+            --status-due-border: rgba(239, 68, 68, 0.35);
+            --status-warning-bg: rgba(245, 158, 11, 0.14);
             --status-warning-text: #fbbf24;
-            --status-warning-border: rgba(245, 158, 11, 0.3);
+            --status-warning-border: rgba(245, 158, 11, 0.35);
             --radius-lg: 16px;
             --radius-md: 10px;
             --radius-sm: 6px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
@@ -51,8 +52,8 @@
         body {
             background-color: var(--bg-deep);
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 85% 90%, rgba(30, 58, 138, 0.12) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.1) 0%, transparent 55%),
+                radial-gradient(circle at 85% 90%, rgba(30, 58, 138, 0.15) 0%, transparent 55%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -69,22 +70,22 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: rgba(11, 13, 20, 0.6);
-            border-left: 1px solid rgba(255, 255, 255, 0.03);
-            border-right: 1px solid rgba(255, 255, 255, 0.03);
-            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            background: rgba(10, 13, 20, 0.72);
+            border-left: 1px solid rgba(255, 255, 255, 0.04);
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 0 45px rgba(0,0,0,0.85);
             position: relative;
         }
 
         /* Header */
         header {
-            background: rgba(11, 13, 20, 0.9);
-            backdrop-filter: blur(12px);
+            background: rgba(10, 13, 20, 0.92);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-subtle);
             position: sticky;
             top: 0;
             z-index: 100;
-            padding: 1rem 1.25rem;
+            padding: 0.95rem 1.25rem;
         }
 
         .header-container {
@@ -100,36 +101,36 @@
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             background: linear-gradient(135deg, var(--accent-gold), #8a6d3b);
-            border-radius: 10px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #000;
-            font-size: 1.1rem;
-            box-shadow: 0 0 12px var(--accent-gold-glow);
+            font-size: 1.15rem;
+            box-shadow: 0 0 15px var(--accent-gold-glow);
         }
 
         .brand h1 {
-            font-size: 1.1rem;
-            letter-spacing: 1px;
+            font-size: 1.08rem;
+            letter-spacing: 0.8px;
             color: var(--text-main);
             font-weight: 700;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .brand h1 span {
             color: var(--accent-gold);
             display: block;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 2px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
         }
 
         .menu-toggle-btn {
-            background: rgba(197, 160, 89, 0.1);
+            background: rgba(197, 160, 89, 0.12);
             border: 1px solid var(--border-subtle);
             color: var(--accent-gold-light);
             width: 42px;
@@ -148,6 +149,66 @@
             background: rgba(197, 160, 89, 0.25);
         }
 
+        /* Stats Strip */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.65rem 0.4rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-box .stat-num {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-gold-light);
+            line-height: 1.2;
+        }
+
+        .stat-box .stat-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.25rem;
+        }
+
+        .filter-tab {
+            flex: 1;
+            padding: 0.45rem 0.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .filter-tab.active {
+            background: rgba(197, 160, 89, 0.18);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold-light);
+            font-weight: 600;
+        }
+
         /* Drawer Navigation */
         .drawer-backdrop {
             position: fixed;
@@ -155,7 +216,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(5, 7, 12, 0.75);
+            background: rgba(5, 7, 12, 0.78);
             backdrop-filter: blur(6px);
             z-index: 1000;
             opacity: 0;
@@ -172,12 +233,12 @@
             position: fixed;
             top: 0;
             right: 0;
-            width: 280px;
+            width: 285px;
             height: 100vh;
             background: var(--bg-modal);
             border-left: 1px solid var(--border-highlight);
             z-index: 1001;
-            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+            box-shadow: -10px 0 35px rgba(0, 0, 0, 0.85);
             transform: translateX(100%);
             transition: var(--transition);
             display: flex;
@@ -198,7 +259,7 @@
         }
 
         .drawer-header h3 {
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--accent-gold);
             font-weight: 600;
             display: flex;
@@ -220,18 +281,18 @@
             padding: 1rem;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
             flex: 1;
             overflow-y: auto;
         }
 
         .drawer-menu-item {
-            padding: 0.9rem 1rem;
+            padding: 0.85rem 1rem;
             border-radius: var(--radius-md);
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-subtle);
             color: var(--text-main);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
             display: flex;
             align-items: center;
@@ -248,18 +309,25 @@
         }
 
         .drawer-menu-item:hover, .drawer-menu-item:active {
-            background: rgba(197, 160, 89, 0.15);
+            background: rgba(197, 160, 89, 0.16);
             border-color: var(--accent-gold);
             transform: translateX(-4px);
         }
 
+        .drawer-menu-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 4px 0;
+            opacity: 0.6;
+        }
+
         .drawer-footer {
-            padding: 1.25rem;
+            padding: 1.1rem;
             border-top: 1px solid var(--border-subtle);
             text-align: center;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.25);
             font-weight: 500;
         }
 
@@ -307,12 +375,12 @@
 
         /* Content Area */
         .content {
-            padding: 1.25rem;
+            padding: 1.15rem 1.25rem;
             flex: 1;
         }
 
         .dashboard-toolbar {
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -325,7 +393,7 @@
 
         .search-box input {
             width: 100%;
-            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            padding: 0.72rem 1rem 0.72rem 2.5rem;
             background: var(--bg-input);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
@@ -353,14 +421,14 @@
         .owners-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
 
         .owner-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 1.1rem;
+            padding: 1rem 1.1rem;
             cursor: pointer;
             transition: var(--transition);
             position: relative;
@@ -393,50 +461,60 @@
             justify-content: center;
             color: var(--accent-gold-light);
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             text-transform: uppercase;
+            flex-shrink: 0;
         }
 
         .owner-details-text h3 {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-main);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
         }
 
+        .owner-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+
+        .device-count-mini {
+            font-size: 0.7rem;
+            color: var(--accent-gold-light);
+            background: rgba(197, 160, 89, 0.12);
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--border-subtle);
+        }
+
         .due-indicator {
-            font-size: 0.75rem;
-            margin-top: 2px;
+            font-size: 0.73rem;
             display: flex;
             align-items: center;
             gap: 4px;
             font-weight: 500;
         }
 
-        .due-indicator.due-warning {
-            color: var(--status-warning-text);
-        }
-
-        .due-indicator.due-alert {
-            color: var(--status-due-text);
-        }
-
-        .due-indicator.due-ok {
-            color: var(--text-muted);
-        }
+        .due-indicator.due-warning { color: var(--status-warning-text); }
+        .due-indicator.due-alert { color: var(--status-due-text); }
+        .due-indicator.due-ok { color: var(--text-muted); }
 
         /* Badges */
         .badge {
-            padding: 0.35rem 0.75rem;
+            padding: 0.32rem 0.7rem;
             border-radius: 20px;
-            font-size: 0.725rem;
+            font-size: 0.7rem;
             font-weight: 600;
             letter-spacing: 0.5px;
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            white-space: nowrap;
         }
 
         .badge-paid {
@@ -517,7 +595,7 @@
         }
 
         .modal-header {
-            padding: 1.1rem 1.25rem;
+            padding: 1.05rem 1.25rem;
             border-bottom: 1px solid var(--border-subtle);
             display: flex;
             justify-content: space-between;
@@ -526,7 +604,7 @@
         }
 
         .modal-header h3 {
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--accent-gold-light);
             letter-spacing: 0.5px;
             display: flex;
@@ -539,7 +617,7 @@
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             cursor: pointer;
             padding: 4px;
         }
@@ -551,7 +629,7 @@
         }
 
         .modal-footer {
-            padding: 1rem 1.25rem;
+            padding: 0.95rem 1.25rem;
             border-top: 1px solid var(--border-subtle);
             display: flex;
             justify-content: flex-end;
@@ -561,7 +639,7 @@
 
         /* Forms */
         .form-group {
-            margin-bottom: 1.1rem;
+            margin-bottom: 1.05rem;
         }
 
         .form-group label {
@@ -574,7 +652,7 @@
 
         .form-control {
             width: 100%;
-            padding: 0.75rem 1rem;
+            padding: 0.72rem 0.95rem;
             background: var(--bg-input);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
@@ -582,16 +660,38 @@
             font-size: 0.875rem;
             outline: none;
             transition: var(--transition);
-        }
-
-        select.form-control option {
-            background-color: var(--bg-modal);
-            color: var(--text-main);
+            color-scheme: dark;
         }
 
         .form-control:focus {
             border-color: var(--accent-gold);
             box-shadow: 0 0 10px var(--accent-gold-glow);
+        }
+
+        /* Inline Date Editor inside Navigation Billing Section */
+        .inline-date-editor {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .inline-date-input {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--accent-gold-light);
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 4px 8px;
+            outline: none;
+            color-scheme: dark;
+            transition: var(--transition);
+        }
+
+        .inline-date-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 8px var(--accent-gold-glow);
         }
 
         .ssid-checkbox-group {
@@ -626,14 +726,14 @@
         /* Details Modal Specific */
         .detail-card-row {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: var(--radius-md);
-            padding: 0.9rem 1rem;
+            padding: 0.85rem 1rem;
             margin-bottom: 0.85rem;
         }
 
         .detail-label-text {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -641,7 +741,7 @@
         }
 
         .detail-value-text {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 600;
             color: var(--accent-gold-light);
         }
@@ -651,10 +751,10 @@
             background: rgba(197, 160, 89, 0.08);
             border: 1px dashed var(--accent-gold);
             border-radius: var(--radius-md);
-            padding: 1rem;
+            padding: 0.95rem 1rem;
             color: var(--accent-gold-light);
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -697,7 +797,7 @@
             border-radius: 4px;
             border: 1px solid var(--border-subtle);
             color: var(--accent-gold);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
             transition: var(--transition);
             display: inline-flex;
@@ -735,24 +835,33 @@
         }
 
         .billing-item {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.025);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             padding: 0.85rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+        }
+
+        .billing-item-info {
+            flex: 1;
+            min-width: 0;
         }
 
         .billing-item-info strong {
             display: block;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: var(--text-main);
             text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .billing-item-info span {
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
@@ -767,14 +876,14 @@
             color: var(--text-main);
             padding: 0.75rem 1.25rem;
             border-radius: 30px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
             display: flex;
             align-items: center;
             gap: 8px;
             z-index: 2000;
             opacity: 0;
             transition: var(--transition);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             white-space: nowrap;
         }
 
@@ -835,7 +944,7 @@
                     <div class="brand-icon">
                         <i class="fa-solid fa-wifi"></i>
                     </div>
-                    <h1>WIFI MANAGER <span>1080x1920 MOBILE</span></h1>
+                    <h1>WIFI MANAGER <span>VERSION 4.0 PRO</span></h1>
                 </div>
                 <button class="menu-toggle-btn" onclick="toggleNavDrawer()" aria-label="Open Navigation Menu">
                     <i class="fa-solid fa-bars"></i>
@@ -845,10 +954,35 @@
 
         <!-- Content -->
         <div class="content">
+            <!-- Quick Stats Summary -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-num" id="statOwners">0</div>
+                    <div class="stat-lbl">Clients</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statPaid" style="color: var(--status-paid-text);">0</div>
+                    <div class="stat-lbl">Paid</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statDue" style="color: var(--status-due-text);">0</div>
+                    <div class="stat-lbl">Unpaid</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statDevices">0</div>
+                    <div class="stat-lbl">Devices</div>
+                </div>
+            </div>
+
             <div class="dashboard-toolbar">
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="Search owner name...">
+                    <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="Search owner name or MAC...">
+                </div>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" data-filter="all" onclick="setStatusFilter('all', this)">All</div>
+                    <div class="filter-tab" data-filter="unpaid" onclick="setStatusFilter('unpaid', this)">Unpaid / Due</div>
+                    <div class="filter-tab" data-filter="paid" onclick="setStatusFilter('paid', this)">Paid</div>
                 </div>
             </div>
 
@@ -881,14 +1015,19 @@
                     <i class="fa-solid fa-file-invoice-dollar"></i>
                     <span>Billing Section</span>
                 </li>
+                <li class="drawer-menu-item" onclick="handleMenuAction('edit_billing_dates')">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Edit Billing Dates</span>
+                </li>
                 <li class="drawer-menu-item" onclick="handleMenuAction('archive')">
                     <i class="fa-solid fa-box-archive"></i>
-                    <span>(Archive)</span>
+                    <span>Archive</span>
                 </li>
                 <li class="drawer-menu-item" onclick="handleMenuAction('no_payment')">
                     <i class="fa-solid fa-ban"></i>
                     <span>NO PAYMENT</span>
                 </li>
+                <div class="drawer-menu-divider"></div>
                 <li class="drawer-menu-item" onclick="handleMenuAction('export_csv')">
                     <i class="fa-solid fa-file-export"></i>
                     <span>Export as CSV</span>
@@ -899,7 +1038,7 @@
                 </li>
             </ul>
             <div class="drawer-footer">
-                &copy; Circle C RML Programming
+                &copy; Circle C RML Programming &bull; v4.0
             </div>
         </div>
     </div>
@@ -965,7 +1104,7 @@
         </div>
     </div>
 
-    <!-- 3. BILLING SECTION MODAL -->
+    <!-- 3. BILLING SECTION MODAL (With Editable Billing Dates) -->
     <div class="modal-overlay" id="billingSectionModal">
         <div class="modal">
             <div class="modal-header">
@@ -973,12 +1112,37 @@
                 <button class="close-btn" onclick="closeModal('billingSectionModal')">&times;</button>
             </div>
             <div class="modal-body">
+                <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 10px;">
+                    Tap any date below to edit the billing schedule directly, or mark accounts as paid.
+                </div>
                 <div class="billing-list" id="billingListContainer">
                     <!-- Populated dynamically -->
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" onclick="closeModal('billingSectionModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3B. DEDICATED EDIT BILLING DATES MODAL (From Navigation) -->
+    <div class="modal-overlay" id="editBillingDatesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-days"></i> Edit Billing Dates</h3>
+                <button class="close-btn" onclick="closeModal('editBillingDatesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box" style="margin-bottom: 12px;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="billingDateSearchInput" oninput="renderEditBillingDatesList()" placeholder="Filter owner name...">
+                </div>
+                <div class="billing-list" id="editBillingDatesContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="closeModal('editBillingDatesModal')">Done</button>
             </div>
         </div>
     </div>
@@ -992,7 +1156,7 @@
             </div>
             <div class="modal-body">
                 <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
-                    Accounts unpaid for 8+ days after billing date. Pay to restore and update billing date.
+                    Accounts unpaid for 8+ days after billing date. Pay or adjust billing date to restore.
                 </div>
                 <div class="billing-list" id="archiveListContainer">
                     <!-- Populated dynamically -->
@@ -1126,16 +1290,17 @@
 
     <!-- JS Logic -->
     <script>
-        const STORAGE_SSIDS = 'wifi_app_ssids_v3';
-        const STORAGE_OWNERS = 'wifi_app_owners_v3';
-        const STORAGE_NO_PAYMENT = 'wifi_app_nopayment_v3';
+        const STORAGE_SSIDS = 'wifi_app_ssids_v4';
+        const STORAGE_OWNERS = 'wifi_app_owners_v4';
+        const STORAGE_NO_PAYMENT = 'wifi_app_nopayment_v4';
 
         let ssids = [];
         let owners = [];
         let noPaymentDevices = [];
         let activeOwnerId = null;
+        let currentStatusFilter = 'all';
 
-        // --- INIT & LOCAL STORAGE --- //
+        // --- INIT & LOCAL STORAGE (With v3 Automatic Migration) --- //
         document.addEventListener('DOMContentLoaded', () => {
             loadStorage();
             document.getElementById('billingDateInput').value = new Date().toISOString().split('T')[0];
@@ -1144,13 +1309,14 @@
         });
 
         function loadStorage() {
-            const storedSsids = localStorage.getItem(STORAGE_SSIDS);
-            const storedOwners = localStorage.getItem(STORAGE_OWNERS);
-            const storedNoPayment = localStorage.getItem(STORAGE_NO_PAYMENT);
+            const storedSsids = localStorage.getItem(STORAGE_SSIDS) || localStorage.getItem('wifi_app_ssids_v3');
+            const storedOwners = localStorage.getItem(STORAGE_OWNERS) || localStorage.getItem('wifi_app_owners_v3');
+            const storedNoPayment = localStorage.getItem(STORAGE_NO_PAYMENT) || localStorage.getItem('wifi_app_nopayment_v3');
 
             ssids = storedSsids ? JSON.parse(storedSsids) : [];
             owners = storedOwners ? JSON.parse(storedOwners) : [];
             noPaymentDevices = storedNoPayment ? JSON.parse(storedNoPayment) : [];
+            saveStorage();
         }
 
         function saveStorage() {
@@ -1165,8 +1331,8 @@
             today.setHours(0,0,0,0);
 
             owners.forEach(owner => {
-                const due = new Date(owner.billingDate);
-                due.setHours(0,0,0,0);
+                if (!owner.billingDate) return;
+                const due = new Date(owner.billingDate + 'T00:00:00');
                 const daysDiff = Math.ceil((due.getTime() - today.getTime()) / (1000 * 3600 * 24));
 
                 // If billing date reached or passed, automatically set to unpaid
@@ -1197,6 +1363,10 @@
                 } else if (action === 'billing') {
                     renderBillingSection();
                     openModal('billingSectionModal');
+                } else if (action === 'edit_billing_dates') {
+                    document.getElementById('billingDateSearchInput').value = '';
+                    renderEditBillingDatesList();
+                    openModal('editBillingDatesModal');
                 } else if (action === 'archive') {
                     renderArchiveSection();
                     openModal('archiveModal');
@@ -1208,7 +1378,72 @@
                 } else if (action === 'import_csv') {
                     document.getElementById('csvFileInput').click();
                 }
-            }, 200);
+            }, 180);
+        }
+
+        // --- EDIT BILLING DATE HANDLER (FROM NAVIGATION) --- //
+        function updateOwnerBillingDate(ownerId, newDateValue) {
+            if (!newDateValue) return;
+            const owner = owners.find(o => o.id === ownerId);
+            if (!owner) return;
+
+            owner.billingDate = newDateValue;
+
+            // Recalculate status based on the new billing date
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            const due = new Date(newDateValue + 'T00:00:00');
+            const daysDiff = Math.ceil((due.getTime() - today.getTime()) / (1000 * 3600 * 24));
+
+            if (daysDiff <= 0) {
+                owner.isPaid = false;
+            }
+
+            saveStorage();
+            renderDashboard();
+            renderBillingSection();
+            renderEditBillingDatesList();
+            renderArchiveSection();
+
+            if (activeOwnerId === ownerId && document.getElementById('ownerDetailsModal').classList.contains('active')) {
+                openOwnerDetailsModal(ownerId);
+            }
+
+            showToast(`${owner.name}'s billing date updated to ${newDateValue}`);
+        }
+
+        function renderEditBillingDatesList() {
+            const container = document.getElementById('editBillingDatesContainer');
+            if (!container) return;
+
+            const query = (document.getElementById('billingDateSearchInput')?.value || '').toLowerCase().trim();
+            const sorted = getSortedOwners().filter(o => o.name.toLowerCase().includes(query));
+
+            if (sorted.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:1rem;">No matching owners found.</p>`;
+                return;
+            }
+
+            container.innerHTML = sorted.map(owner => {
+                const dueInfo = calculateDueStatus(owner.billingDate, owner.isPaid);
+                return `
+                    <div class="billing-item">
+                        <div class="billing-item-info">
+                            <strong>${escapeHtml(owner.name)}</strong>
+                            <span class="due-indicator ${dueInfo.statusClass}" style="margin-top:2px;">
+                                ${dueInfo.countdownText}
+                            </span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="date" 
+                                   class="inline-date-input" 
+                                   value="${owner.billingDate}" 
+                                   onchange="updateOwnerBillingDate('${owner.id}', this.value)"
+                                   aria-label="Edit billing date for ${escapeHtml(owner.name)}">
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         // --- ALPHABETICAL SORTING --- //
@@ -1231,14 +1466,34 @@
             input.value = formatted;
         }
 
+        // --- DASHBOARD FILTER & STATS --- //
+        function setStatusFilter(filter, el) {
+            currentStatusFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderDashboard();
+        }
+
+        function updateDashboardStats(activeOwners) {
+            const paidCount = activeOwners.filter(o => o.isPaid).length;
+            const unpaidCount = activeOwners.filter(o => !o.isPaid).length;
+            let totalDevices = noPaymentDevices.length;
+            owners.forEach(o => {
+                totalDevices += (o.devices ? o.devices.length : 0);
+            });
+
+            document.getElementById('statOwners').textContent = activeOwners.length;
+            document.getElementById('statPaid').textContent = paidCount;
+            document.getElementById('statDue').textContent = unpaidCount;
+            document.getElementById('statDevices').textContent = totalDevices;
+        }
+
         // --- DASHBOARD DUE CALCULATION & RENDERING --- //
         function calculateDueStatus(billingDateStr, isPaid) {
             const today = new Date();
             today.setHours(0,0,0,0);
             
-            const due = new Date(billingDateStr);
-            due.setHours(0,0,0,0);
-
+            const due = new Date(billingDateStr + 'T00:00:00');
             const timeDiff = due.getTime() - today.getTime();
             const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
 
@@ -1259,7 +1514,7 @@
                     countdownText = `Due in ${daysDiff} days`;
                 }
             } else {
-                countdownText = `Paid - Next billing: ${billingDateStr}`;
+                countdownText = `Next billing: ${billingDateStr}`;
             }
 
             return { daysDiff, countdownText, statusClass };
@@ -1278,13 +1533,29 @@
                 return !isArchived;
             });
 
-            const filteredOwners = activeOwners.filter(o => o.name.toLowerCase().includes(searchQuery));
+            updateDashboardStats(activeOwners);
+
+            const filteredOwners = activeOwners.filter(o => {
+                const matchesStatus = currentStatusFilter === 'all' ||
+                    (currentStatusFilter === 'paid' && o.isPaid) ||
+                    (currentStatusFilter === 'unpaid' && !o.isPaid);
+
+                if (!matchesStatus) return false;
+                if (!searchQuery) return true;
+
+                const matchesName = o.name.toLowerCase().includes(searchQuery);
+                const matchesDevice = (o.devices || []).some(d => 
+                    d.name.toLowerCase().includes(searchQuery) || 
+                    d.mac.toLowerCase().includes(searchQuery)
+                );
+                return matchesName || matchesDevice;
+            });
 
             if (filteredOwners.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
                         <i class="fa-solid fa-users-slash"></i>
-                        <p>No registered owners found</p>
+                        <p>No matching owners found</p>
                     </div>
                 `;
                 return;
@@ -1293,6 +1564,7 @@
             container.innerHTML = filteredOwners.map(owner => {
                 const initials = owner.name.substring(0, 2).toUpperCase();
                 const dueInfo = calculateDueStatus(owner.billingDate, owner.isPaid);
+                const devCount = owner.devices ? owner.devices.length : 0;
 
                 return `
                     <div class="owner-card" onclick="openOwnerDetailsModal('${owner.id}')">
@@ -1300,8 +1572,11 @@
                             <div class="avatar">${initials}</div>
                             <div class="owner-details-text">
                                 <h3>${escapeHtml(owner.name)}</h3>
-                                <div class="due-indicator ${dueInfo.statusClass}">
-                                    <i class="fa-solid fa-clock"></i> ${dueInfo.countdownText}
+                                <div class="owner-meta-row">
+                                    <span class="device-count-mini"><i class="fa-solid fa-mobile-screen"></i> ${devCount}</span>
+                                    <div class="due-indicator ${dueInfo.statusClass}">
+                                        <i class="fa-solid fa-clock"></i> ${dueInfo.countdownText}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1338,10 +1613,11 @@
             closeModal('ownerRegisterModal');
         }
 
-        // --- BILLING SECTION --- //
+        // --- BILLING SECTION (Includes Inline Editable Billing Date) --- //
         function renderBillingSection() {
             checkAndUpdateBillingStatuses();
             const container = document.getElementById('billingListContainer');
+            if (!container) return;
             const sorted = getSortedOwners();
 
             if (sorted.length === 0) {
@@ -1353,11 +1629,18 @@
                 <div class="billing-item">
                     <div class="billing-item-info">
                         <strong>${escapeHtml(owner.name)}</strong>
-                        <span>Billing Date: ${owner.billingDate}</span>
+                        <div class="inline-date-editor">
+                            <i class="fa-regular fa-calendar" style="color:var(--accent-gold); font-size:0.75rem;"></i>
+                            <input type="date" 
+                                   class="inline-date-input" 
+                                   value="${owner.billingDate}" 
+                                   onchange="updateOwnerBillingDate('${owner.id}', this.value)"
+                                   title="Edit Billing Date">
+                        </div>
                     </div>
                     <div>
                         ${owner.isPaid ? 
-                            `<span class="badge badge-paid"><i class="fa-solid fa-check-circle"></i> Paid</span>` : 
+                            `<button class="badge badge-paid" style="cursor:pointer;" onclick="togglePaidStatus('${owner.id}')" title="Tap to toggle unpaid"><i class="fa-solid fa-check-circle"></i> Paid</button>` : 
                             `<button class="btn btn-primary btn-sm" onclick="markPaidAndUpdateBilling('${owner.id}')"><i class="fa-solid fa-credit-card"></i> Pay Now</button>`
                         }
                     </div>
@@ -1365,12 +1648,23 @@
             `).join('');
         }
 
+        function togglePaidStatus(ownerId) {
+            const owner = owners.find(o => o.id === ownerId);
+            if (owner) {
+                owner.isPaid = !owner.isPaid;
+                saveStorage();
+                renderDashboard();
+                renderBillingSection();
+                showToast(`${owner.name} marked as ${owner.isPaid ? 'Paid' : 'Unpaid'}`);
+            }
+        }
+
         function markPaidAndUpdateBilling(ownerId) {
             const owner = owners.find(o => o.id === ownerId);
             if (owner) {
                 owner.isPaid = true;
                 
-                let currentBilling = owner.billingDate ? new Date(owner.billingDate) : new Date();
+                let currentBilling = owner.billingDate ? new Date(owner.billingDate + 'T00:00:00') : new Date();
                 currentBilling.setMonth(currentBilling.getMonth() + 1);
                 owner.billingDate = currentBilling.toISOString().split('T')[0];
 
@@ -1378,13 +1672,14 @@
                 renderDashboard();
                 renderBillingSection();
                 renderArchiveSection();
-                showToast(`Payment registered for ${owner.name}. New Date: ${owner.billingDate}`);
+                showToast(`Payment registered for ${owner.name}. Next: ${owner.billingDate}`);
             }
         }
 
         // --- ARCHIVE SECTION --- //
         function renderArchiveSection() {
             const container = document.getElementById('archiveListContainer');
+            if (!container) return;
             const sorted = getSortedOwners();
 
             const archivedOwners = sorted.filter(owner => {
@@ -1401,7 +1696,12 @@
                 <div class="billing-item">
                     <div class="billing-item-info">
                         <strong>${escapeHtml(owner.name)}</strong>
-                        <span>Billing Date was: ${owner.billingDate}</span>
+                        <div class="inline-date-editor">
+                            <input type="date" 
+                                   class="inline-date-input" 
+                                   value="${owner.billingDate}" 
+                                   onchange="updateOwnerBillingDate('${owner.id}', this.value)">
+                        </div>
                     </div>
                     <div>
                         <button class="btn btn-primary btn-sm" onclick="markPaidAndUpdateBilling('${owner.id}')">
@@ -1535,6 +1835,7 @@
 
             noPaymentDevices.push(newDevice);
             saveStorage();
+            renderDashboard();
             renderNoPaymentDashboard();
             closeModal('noPaymentRegisterModal');
             showToast(`No Payment Device "${name}" registered`);
@@ -1544,6 +1845,7 @@
             if (confirm('Are you sure you want to remove this device?')) {
                 noPaymentDevices = noPaymentDevices.filter(d => d.id !== id);
                 saveStorage();
+                renderDashboard();
                 renderNoPaymentDashboard();
                 showToast('Device removed');
             }
@@ -1557,17 +1859,15 @@
 
             const today = new Date();
             today.setHours(0,0,0,0);
-            const due = new Date(owner.billingDate);
-            due.setHours(0,0,0,0);
-
+            const due = new Date(owner.billingDate + 'T00:00:00');
             const daysDiff = Math.ceil((due.getTime() - today.getTime()) / (1000 * 3600 * 24));
 
             if (daysDiff >= 0 && daysDiff <= 7) {
-                return `<span class="badge badge-warning"><i class="fa-solid fa-clock"></i> ${daysDiff} day(s) left and counting</span>`;
+                return `<span class="badge badge-warning"><i class="fa-solid fa-clock"></i> ${daysDiff} day(s) left</span>`;
             } else if (daysDiff < 0) {
-                return `<span class="badge badge-unpaid"><i class="fa-solid fa-triangle-exclamation"></i> Overdue by ${Math.abs(daysDiff)} day(s)</span>`;
+                return `<span class="badge badge-unpaid"><i class="fa-solid fa-triangle-exclamation"></i> Overdue ${Math.abs(daysDiff)}d</span>`;
             } else {
-                return `<span class="badge badge-unpaid"><i class="fa-solid fa-circle-xmark"></i> Unpaid (${daysDiff} days left)</span>`;
+                return `<span class="badge badge-unpaid"><i class="fa-solid fa-circle-xmark"></i> Unpaid (${daysDiff}d)</span>`;
             }
         }
 
@@ -1583,11 +1883,16 @@
             if (owner.devices && owner.devices.length > 0) {
                 devicesHtml = owner.devices.map(dev => `
                     <div class="device-item-card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
                             <strong style="font-size:0.875rem; color:var(--text-main);">${escapeHtml(dev.name)}</strong>
-                            <span class="mac-tag" onclick="copyMacAddress('${dev.mac}', event)">
-                                <i class="fa-regular fa-copy" style="font-size:0.75rem;"></i> ${dev.mac}
-                            </span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <span class="mac-tag" onclick="copyMacAddress('${dev.mac}', event)">
+                                    <i class="fa-regular fa-copy" style="font-size:0.75rem;"></i> ${dev.mac}
+                                </span>
+                                <button type="button" class="btn btn-sm" style="color:var(--status-due-text); padding:2px 6px;" onclick="deleteOwnerDevice('${owner.id}', '${dev.id}')" title="Remove device">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="ssid-pill-list">
                             ${dev.ssids.map(s => `<span class="ssid-pill"><i class="fa-solid fa-wifi" style="font-size:0.6rem; margin-right:2px;"></i> ${escapeHtml(s)}</span>`).join('')}
@@ -1606,8 +1911,11 @@
 
                 <div class="detail-card-row">
                     <div class="detail-label-text">Billing Date & Status</div>
-                    <div style="font-size:0.9rem; font-weight:600; display:flex; align-items:center; gap:8px; margin-top:4px;">
-                        <span>${owner.billingDate}</span>
+                    <div style="font-size:0.9rem; font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; flex-wrap:wrap;">
+                        <input type="date" 
+                               class="inline-date-input" 
+                               value="${owner.billingDate}" 
+                               onchange="updateOwnerBillingDate('${owner.id}', this.value)">
                         ${getOwnerDetailsStatusBadge(owner)}
                     </div>
                 </div>
@@ -1617,7 +1925,7 @@
                     <i class="fa-solid fa-chevron-down" id="deviceChevron"></i>
                 </button>
 
-                <div class="device-details-container" id="deviceDetailsView">
+                <div class="device-details-container open" id="deviceDetailsView">
                     ${devicesHtml}
                 </div>
 
@@ -1628,6 +1936,18 @@
 
             document.getElementById('deleteOwnerBtn').onclick = () => deleteOwner(owner.id);
             openModal('ownerDetailsModal');
+        }
+
+        function deleteOwnerDevice(ownerId, deviceId) {
+            if (!confirm('Remove this device from the owner?')) return;
+            const owner = owners.find(o => o.id === ownerId);
+            if (owner && owner.devices) {
+                owner.devices = owner.devices.filter(d => d.id !== deviceId);
+                saveStorage();
+                renderDashboard();
+                openOwnerDetailsModal(ownerId);
+                showToast('Device removed');
+            }
         }
 
         function copyMacAddress(mac, event) {
@@ -1650,11 +1970,7 @@
             const chevron = document.getElementById('deviceChevron');
             if (devView) {
                 devView.classList.toggle('open');
-                if (devView.classList.contains('open')) {
-                    chevron.style.transform = 'rotate(180deg)';
-                } else {
-                    chevron.style.transform = 'rotate(0deg)';
-                }
+                chevron.style.transform = devView.classList.contains('open') ? 'rotate(0deg)' : 'rotate(-90deg)';
             }
         }
 
@@ -1831,18 +2147,50 @@
                 csvRows.push(["NO_PAYMENT", "NO PAYMENT", "", "Free", dev.name, dev.mac, ssidsStr, dev.note || ""]);
             });
 
-            const csvContent = "data:text/csv;charset=utf-8," + csvRows.map(row => 
+            const csvString = csvRows.map(row => 
                 row.map(cell => `"${(cell || '').replace(/"/g, '""')}"`).join(",")
             ).join("\n");
 
-            const encodedUri = encodeURI(csvContent);
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
+            link.setAttribute("href", url);
             link.setAttribute("download", `wifi_manager_backup_${new Date().toISOString().split('T')[0]}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            URL.revokeObjectURL(url);
             showToast('Backup exported as CSV');
+        }
+
+        function parseCSVRow(line) {
+            const result = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (inQuotes) {
+                    if (ch === '"' && line[i + 1] === '"') {
+                        cur += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        cur += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        result.push(cur.trim());
+                        cur = '';
+                    } else {
+                        cur += ch;
+                    }
+                }
+            }
+            result.push(cur.trim());
+            return result;
         }
 
         function handleImportCSV(e) {
@@ -1879,9 +2227,7 @@
                 const line = lines[i].trim();
                 if (!line) continue;
 
-                const cols = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(',');
-                const cleanCols = cols.map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"').trim());
-
+                const cleanCols = parseCSVRow(line);
                 if (cleanCols.length < 7) continue;
 
                 const recordType = cleanCols[0];
