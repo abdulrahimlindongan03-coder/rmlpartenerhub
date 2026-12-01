@@ -2,31 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>RML Smart Inventory Pro</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            /* Theme Colors: Soft Golden Yellow & Deep Olive Black */
-            --primary: #E5C158; 
-            --primary-hover: #D4AF37;
-            --danger: #ff4757;
-            --success: #2ed573;
-            --warning: #f1c40f;
-            --text-main: #F4F5F0;
-            --text-muted: #A8AE9D;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --glass-bg: rgba(26, 28, 20, 0.75);
-            --glass-card: rgba(34, 38, 28, 0.85);
-            --glass-border: rgba(229, 193, 88, 0.25);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            /* Theme Colors: Obsidian Noir & Neon Crimson */
+            --bg-outer: #030304;
+            --bg-base: #09090d;
+            --primary: #ff1e42;
+            --primary-glow: rgba(255, 30, 66, 0.35);
+            --primary-soft: rgba(255, 30, 66, 0.14);
+            --crimson-deep: #9e0b24;
+            --danger: #ff3b5c;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #38bdf8;
+
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+
+            --glass-bg: rgba(18, 18, 24, 0.72);
+            --glass-card: rgba(24, 24, 32, 0.78);
+            --glass-elevated: rgba(32, 32, 42, 0.88);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-border-crimson: rgba(255, 30, 66, 0.28);
+            --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -34,211 +48,817 @@
             margin: 0;
             padding: 0;
             font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Desktop outer frame styling */
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 30, 66, 0.3); border-radius: 10px; }
+
         body {
-            background: #000;
+            background: var(--bg-outer);
             display: flex;
             justify-content: center;
             color: var(--text-main);
             min-height: 100vh;
         }
 
-        /* Strict Mobile Portrait Container */
-        .container { 
-            width: 100%; 
-            max-width: 480px; 
+        /* Strict Mobile Portrait Container with Ambient Crimson Depth */
+        .container {
+            width: 100%;
+            max-width: 480px;
             min-height: 100vh;
-            background: linear-gradient(-45deg, #1A1C14, #262A1E, #14150F, #22251A);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            padding: 15px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            background:
+                radial-gradient(circle at 15% 8%, rgba(255, 30, 66, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 88% 35%, rgba(158, 11, 36, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(255, 30, 66, 0.1) 0%, transparent 50%),
+                var(--bg-base);
+            padding: 16px 16px 96px 16px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
             position: relative;
-            padding-bottom: 70px;
             overflow-x: hidden;
+            border-left: 1px solid rgba(255, 255, 255, 0.04);
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
         }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
+        /* Frosted Glass Utility */
         .glass {
             background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: var(--radius-lg);
             box-shadow: var(--glass-shadow);
         }
 
+        /* Header */
         header {
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-            margin-bottom: 20px; padding: 15px; gap: 10px;
+            padding: 18px 16px 16px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+            border-color: var(--glass-border-crimson);
         }
 
-        header h1 {
-            font-size: 1.5rem; font-weight: 700;
-            background: -webkit-linear-gradient(45deg, #E5C158, #FFF0B3);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            margin-bottom: 2px;
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 15%; right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.85;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .brand-block h1 {
+            font-size: 1.32rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 20%, #ff4d6d 70%, #ff1e42 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 3px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
         }
 
         .user-badge {
-            background: var(--primary); color: #1A1C14; padding: 4px 10px;
-            border-radius: 20px; font-size: 0.8rem; font-weight: 700;
-            display: none; align-items: center; gap: 4px; width: fit-content;
-            margin: 0 auto;
-        }
-
-        header p { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
-        .header-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
-
-        #expiry-alert-banner {
-            background: rgba(255, 71, 87, 0.15);
-            border: 1px solid rgba(255, 71, 87, 0.3);
-            border-radius: var(--radius-md);
-            padding: 15px;
-            margin-bottom: 20px;
+            background: var(--primary-soft);
+            border: 1px solid var(--glass-border-crimson);
+            color: #ff6b81;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
             display: none;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 0 15px rgba(255, 30, 66, 0.15);
         }
-        #expiry-alert-banner h3 { color: #ff4757; margin-bottom: 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
-        .alert-item-list { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--text-main); }
 
+        /* Stats Strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 6px;
+            text-align: center;
+            transition: transform 0.25s var(--ease-spring), border-color 0.25s;
+        }
+
+        .stat-pill:hover {
+            border-color: var(--glass-border-crimson);
+            transform: translateY(-1px);
+        }
+
+        .stat-val {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .stat-val.crimson { color: #ff4d6d; }
+        .stat-val.warn { color: var(--warning); }
+
+        .stat-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 2px;
+        }
+
+        /* Action Grid */
+        .header-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .utility-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        /* Buttons */
         .btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 8px 10px; font-size: 0.75rem; font-weight: 600;
-            border-radius: 10px; border: none; cursor: pointer;
-            transition: all 0.3s ease; gap: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 12px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+            gap: 5px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .btn-primary { background: linear-gradient(135deg, #E5C158 0%, #D4AF37 100%); color: #1A1C14; }
-        .btn-warning { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); color: #1A1C14; }
-        .btn-info { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: #1A1C14; }
-        .btn-danger { background: linear-gradient(135deg, #ff9a44 0%, #fc6076 100%); color: white; }
-        .btn-success { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: #1A1C14; }
-
-        .btn-delete {
-            background: rgba(255, 71, 87, 0.1); color: #ff4757;
-            border: 1px solid rgba(255, 71, 87, 0.2); padding: 4px 8px;
-            font-size: 0.7rem; border-radius: 6px; cursor: pointer;
+        .btn:active {
+            transform: scale(0.96);
         }
 
-        .category-section { margin-bottom: 15px; overflow: hidden; border-radius: var(--radius-md); }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff1e42 0%, #c80d2c 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 16px var(--primary-glow);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 22px rgba(255, 30, 66, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-emerald {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #34d399;
+        }
+        .btn-emerald:hover { background: rgba(16, 185, 129, 0.24); }
+
+        .btn-consume {
+            background: rgba(255, 30, 66, 0.12);
+            border-color: rgba(255, 30, 66, 0.32);
+            color: #ff6b81;
+        }
+        .btn-consume:hover { background: rgba(255, 30, 66, 0.22); }
+
+        .btn-amber {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: #fbbf24;
+        }
+        .btn-amber:hover { background: rgba(245, 158, 11, 0.24); }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--glass-border);
+            color: var(--text-main);
+            padding: 8px 6px;
+            font-size: 0.68rem;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #09090d;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff1e42 0%, #9e0b24 100%);
+            color: #ffffff;
+        }
+
+        .btn-icon-sm {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--glass-border);
+            padding: 4px 7px;
+            font-size: 0.7rem;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-icon-sm:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+        }
+        .btn-icon-sm.del:hover {
+            background: rgba(255, 30, 66, 0.2);
+            border-color: rgba(255, 30, 66, 0.4);
+            color: #ff4d6d;
+        }
+
+        /* Search Bar */
+        .search-bar-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        .search-bar-wrap input {
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 11px 38px 11px 38px;
+            color: var(--text-main);
+            font-size: 0.82rem;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .search-bar-wrap input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 30, 66, 0.15);
+        }
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .clear-search {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-main);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Expiring Soon Alert Banner */
+        #expiry-alert-banner {
+            background: linear-gradient(135deg, rgba(255, 30, 66, 0.16) 0%, rgba(158, 11, 36, 0.12) 100%);
+            border: 1px solid rgba(255, 30, 66, 0.38);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+            margin-bottom: 16px;
+            display: none;
+            box-shadow: 0 8px 24px rgba(255, 30, 66, 0.12);
+            animation: slideDownFade 0.4s var(--ease-spring);
+        }
+        #expiry-alert-banner h3 {
+            color: #ff6b81;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .alert-item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.78rem;
+            color: var(--text-main);
+        }
+
+        /* Categories */
+        .category-section {
+            margin-bottom: 12px;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            transition: border-color 0.25s ease, transform 0.25s var(--ease-spring);
+        }
+        .category-section:hover {
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
         .category-header {
-            padding: 15px; cursor: pointer; display: flex;
-            justify-content: space-between; align-items: center;
-            background: rgba(0, 0, 0, 0.3);
+            padding: 14px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            transition: background 0.2s ease;
         }
-        .category-title { font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--primary); }
-        .badge { background: var(--primary); color: #1A1C14; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
-        
-        .category-content { display: none; padding: 15px; border-top: 1px solid var(--glass-border); }
+        .category-header:hover {
+            background: rgba(255, 30, 66, 0.06);
+        }
 
-        /* Strict Mobile Grid */
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .category-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+        }
+
+        .badge {
+            background: var(--primary-soft);
+            border: 1px solid var(--glass-border-crimson);
+            color: #ff6b81;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .category-content {
+            display: none;
+            padding: 12px;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.22);
+            animation: expandPanel 0.3s var(--ease-spring);
+        }
+
+        @keyframes expandPanel {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Product Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
 
         .card {
-            background: var(--glass-card); border-radius: var(--radius-md);
-            overflow: hidden; border: 1px solid var(--glass-border);
-            display: flex; flex-direction: column; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            background: var(--glass-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.28s var(--ease-spring), border-color 0.28s ease, box-shadow 0.28s ease;
+            animation: cardPop 0.35s var(--ease-spring) both;
         }
-        
-        .card-img-wrapper { position: relative; height: 110px; background: rgba(0,0,0,0.3); padding: 8px; }
-        .card img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-        
-        .card-content { padding: 10px; flex-grow: 1; display: flex; flex-direction: column; }
-        .card-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; margin-bottom: 4px; }
-        
-        /* Smaller Product Name */
-        .card-title { font-size: 0.75rem; line-height: 1.2; font-weight: 600; color: var(--text-main); white-space: normal; word-break: break-word; text-transform: capitalize; }
-        
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--glass-border-crimson);
+            box-shadow: 0 10px 26px rgba(255, 30, 66, 0.16);
+        }
+
+        @keyframes cardPop {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 112px;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.45));
+            padding: 8px;
+            overflow: hidden;
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.35s var(--ease-spring);
+        }
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-floating-actions {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            display: flex;
+            gap: 4px;
+            background: rgba(9, 9, 13, 0.72);
+            backdrop-filter: blur(8px);
+            padding: 3px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .card-content {
+            padding: 10px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 0.78rem;
+            line-height: 1.25;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-word;
+            text-transform: capitalize;
+            margin-bottom: 5px;
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
         .barcode-badge {
-            font-size: 0.65rem; background: rgba(229, 193, 88, 0.15); color: var(--primary);
-            padding: 2px 4px; border-radius: 4px; font-family: monospace;
-            display: inline-block; word-break: break-all; border: 1px solid var(--glass-border);
+            font-size: 0.62rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: monospace;
+            border: 1px solid var(--glass-border);
+            word-break: break-all;
         }
 
-        .batch-list { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+        .stock-tag {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+            letter-spacing: 0.02em;
+        }
+        .stock-tag.out { background: rgba(255, 30, 66, 0.22); color: #ff6b81; border: 1px solid rgba(255, 30, 66, 0.4); }
+        .stock-tag.low { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+        /* Batches */
+        .batch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: auto;
+        }
+
         .batch-item {
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255,255,255,0.03); padding: 6px; border-radius: 8px;
-            border-left: 3px solid var(--primary); flex-wrap: wrap; gap: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px 7px;
+            border-radius: 8px;
+            border-left: 3px solid var(--success);
+            flex-wrap: wrap;
+            gap: 4px;
+            transition: background 0.2s ease;
         }
-        .batch-item.no-exp { border-left-color: #00f2fe; background: rgba(0, 242, 254, 0.05); }
-        .batch-item.exp-warning { border-left-color: var(--warning); background: rgba(241, 196, 15, 0.05); }
-        .batch-item.exp-danger { border-left-color: var(--danger); background: rgba(255, 71, 87, 0.05); }
+        .batch-item.no-exp { border-left-color: var(--info); background: rgba(56, 189, 248, 0.06); }
+        .batch-item.exp-warning { border-left-color: var(--warning); background: rgba(245, 158, 11, 0.08); }
+        .batch-item.exp-danger { border-left-color: var(--danger); background: rgba(255, 30, 66, 0.1); }
 
-        .batch-exp { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
-        
-        .controls { display: flex; align-items: center; gap: 6px; }
+        .batch-exp {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
         .btn-qty {
-            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; width: 22px; height: 22px;
-            font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
-            color: var(--text-main); line-height: 0;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            width: 22px;
+            height: 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
-        .qty-display { font-size: 0.85rem; font-weight: 700; min-width: 14px; text-align: center; }
+        .btn-qty:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .btn-qty:active { transform: scale(0.88); }
 
-        /* Modal Adjustments for Mobile */
+        .qty-display {
+            font-size: 0.82rem;
+            font-weight: 700;
+            min-width: 16px;
+            text-align: center;
+            color: var(--text-main);
+        }
+
+        /* Modals with Spring Animation */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
-            display: flex; align-items: center; justify-content: center;
-            z-index: 1000; opacity: 0; pointer-events: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 3, 6, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            padding: 14px;
         }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
-        
-        .modal-content {
-            background: rgba(26, 28, 20, 0.98); width: 95%; max-width: 400px;
-            padding: 20px; border-radius: var(--radius-lg);
-            max-height: 90vh; overflow-y: auto; border: 1px solid var(--glass-border);
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
         }
-        
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .modal-header h2 { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
-        .close-btn { background: rgba(255,255,255,0.05); border: none; font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; color: var(--text-muted); }
 
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-main);}
+        .modal-content {
+            background: linear-gradient(165deg, rgba(24, 24, 33, 0.96) 0%, rgba(14, 14, 20, 0.98) 100%);
+            width: 100%;
+            max-width: 410px;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border-crimson);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 30, 66, 0.12);
+            transform: scale(0.92) translateY(16px);
+            transition: transform 0.32s var(--ease-spring);
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .modal-header h2 {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .close-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            font-size: 1.1rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .close-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Forms */
+        .form-group { margin-bottom: 13px; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
         .form-group input, .form-group select {
-            width: 100%; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; font-size: 0.9rem; background: rgba(255,255,255,0.05); color: var(--text-main); outline: none;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 30, 66, 0.15);
         }
         .form-group input.capitalize { text-transform: capitalize; }
-        .form-group select option { background: #1A1C14; color: #fff; }
-        
+        .form-group select option { background: #14141c; color: #fff; }
+
         .input-with-btn { display: flex; gap: 8px; }
-        
+        .input-with-btn .btn { white-space: nowrap; }
+
         .file-upload-wrapper {
-            border: 2px dashed var(--glass-border); padding: 15px 10px; text-align: center;
-            border-radius: 8px; background: rgba(255,255,255,0.02); font-size: 0.8rem; color: var(--text-muted);
+            border: 1.5px dashed var(--glass-border-crimson);
+            padding: 16px 12px;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 30, 66, 0.04);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
-        
-        #img-preview, #edit-img-preview { max-width: 100%; height: 100px; object-fit: contain; display: none; margin: 10px auto 0; border-radius: 8px; }
-        #scanner-container { width: 100%; border-radius: 12px; overflow: hidden; background: #000; margin-bottom: 10px; position: relative;}
-        
-        .modal-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 8px; }
+        .file-upload-wrapper:hover {
+            background: rgba(255, 30, 66, 0.09);
+            border-color: var(--primary);
+            color: var(--text-main);
+        }
 
+        #img-preview, #edit-img-preview {
+            max-width: 100%;
+            height: 105px;
+            object-fit: contain;
+            display: none;
+            margin: 10px auto 0;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        #scanner-container {
+            width: 100%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #000;
+            margin-bottom: 12px;
+            border: 1px solid var(--glass-border-crimson);
+        }
+
+        .modal-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        /* Toast Notification */
         #toast {
-            visibility: hidden; background: rgba(229, 193, 88, 0.95); color: #1A1C14;
-            text-align: center; border-radius: 30px; padding: 12px 20px; position: fixed; z-index: 2000;
-            left: 50%; transform: translateX(-50%); top: -50px; font-size: 0.85rem; font-weight: 700;
-            transition: all 0.4s ease;
+            visibility: hidden;
+            background: rgba(20, 20, 28, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--primary);
+            color: #ffffff;
+            text-align: center;
+            border-radius: 999px;
+            padding: 10px 20px;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            top: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255, 30, 66, 0.35);
+            opacity: 0;
+            transition: all 0.35s var(--ease-spring);
         }
-        #toast.show { visibility: visible; top: 20px; }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
 
+        /* Login Overlay */
         #login-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(26, 28, 20, 0.9); z-index: 9999; display: flex; align-items: center; justify-content: center;
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(35, 10, 18, 0.92), rgba(5, 5, 8, 0.98));
+            backdrop-filter: blur(14px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
         }
-        .login-box { padding: 25px; text-align: center; width: 90%; max-width: 400px; }
+        .login-box {
+            padding: 28px 22px;
+            text-align: center;
+            width: 100%;
+            max-width: 390px;
+            border-color: var(--glass-border-crimson);
+        }
 
         .low-qty-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px;
-            border-left: 3px solid var(--danger); margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--danger);
+            margin-bottom: 8px;
+        }
+
+        /* Floating Quick Action Dock */
+        .floating-dock {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 448px;
+            background: rgba(16, 16, 22, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border-crimson);
+            border-radius: 999px;
+            padding: 6px;
+            display: flex;
+            gap: 6px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 30, 66, 0.15);
+            z-index: 500;
+        }
+        .floating-dock .btn {
+            flex: 1;
+            border-radius: 999px;
+            padding: 10px 8px;
+            font-size: 0.76rem;
+        }
+
+        @keyframes slideDownFade {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -247,8 +867,9 @@
     <!-- Welcome / Login Overlay -->
     <div id="login-overlay">
         <div class="glass login-box">
-            <h2 style="color: var(--primary); font-size: 1.3rem;">👋 Welcome!</h2>
-            <p style="margin: 10px 0; font-size: 0.85rem; color: var(--text-muted);">Please enter your details to access.</p>
+            <div style="font-size: 2rem; margin-bottom: 6px;">🛡️</div>
+            <h2 style="color: #fff; font-size: 1.3rem; font-weight: 700;">RML Smart Inventory</h2>
+            <p style="margin: 6px 0 18px; font-size: 0.82rem; color: var(--text-muted);">Sign in to activate stock tracking & daily expiry alerts.</p>
             
             <div class="form-group" style="text-align: left;">
                 <label>Nickname</label>
@@ -259,28 +880,74 @@
                 <input type="email" id="email-input" placeholder="e.g. name@gmail.com">
             </div>
 
-            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="signup-btn" onclick="registerAccount()">Enter Dashboard 🚀</button>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 8px; padding: 12px;" id="signup-btn" onclick="registerAccount()">Enter Dashboard 🚀</button>
         </div>
     </div>
 
     <div class="container">
         <header class="glass">
-            <div style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
-                <h1>✨ Smart Inventory</h1>
+            <div class="header-top">
+                <div class="brand-block">
+                    <h1>Smart Inventory Pro</h1>
+                    <div class="brand-sub">
+                        <span class="live-dot"></span>
+                        <span id="welcome-msg">Stock Tracking Active</span>
+                    </div>
+                </div>
                 <div class="user-badge" id="user-badge">👤 <span id="display-nickname">User</span></div>
-                <p id="welcome-msg" style="margin:0;">Stock Tracking Active.</p>
             </div>
+
+            <!-- Live Overview Stats -->
+            <div class="stats-strip">
+                <div class="stat-pill">
+                    <div class="stat-val" id="stat-total-skus">0</div>
+                    <div class="stat-lbl">Products</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-val crimson" id="stat-total-units">0</div>
+                    <div class="stat-lbl">Total Units</div>
+                </div>
+                <div class="stat-pill" style="cursor: pointer;" onclick="openLowStockModal()">
+                    <div class="stat-val warn" id="stat-low-stock">0</div>
+                    <div class="stat-lbl">Low Stock</div>
+                </div>
+            </div>
+
+            <!-- Primary Actions -->
             <div class="header-actions">
-                <button class="btn btn-primary" onclick="openModal()">+ Add Product</button>
-                <button class="btn btn-info" onclick="openAddBatchModal()">+ Add Stock</button>
-                <button class="btn btn-danger" onclick="openConsumeModal()">➖ Consume</button>
-                <button class="btn btn-warning" onclick="openLowStockModal()">⚠️ Low Stock (≤5)</button>
-                <button class="btn btn-warning" onclick="generateReceipt()">🧾 Receipt</button>
-                <button class="btn btn-warning" onclick="exportToCSV()">📤 CSV Backup</button>
-                <button class="btn btn-info" onclick="document.getElementById('import-csv-file').click()">📥 Restore</button>
+                <button class="btn btn-primary" onclick="openModal()">➕ Add Product</button>
+                <button class="btn btn-emerald" onclick="openAddBatchModal()">📦 Add Stock</button>
+            </div>
+
+            <!-- Secondary Utility Actions -->
+            <div class="utility-actions">
+                <button class="btn btn-ghost" onclick="openConsumeModal()">
+                    <span>➖</span><span>Consume</span>
+                </button>
+                <button class="btn btn-ghost" onclick="openLowStockModal()">
+                    <span>⚠️</span><span>Low (≤5)</span>
+                </button>
+                <button class="btn btn-ghost" onclick="generateReceipt()">
+                    <span>🧾</span><span>Receipt</span>
+                </button>
+                <button class="btn btn-ghost" onclick="exportToCSV()">
+                    <span>📤</span><span>Backup</span>
+                </button>
+            </div>
+            <div style="margin-top: 6px;">
+                <button class="btn btn-ghost" style="width: 100%; flex-direction: row; padding: 7px;" onclick="document.getElementById('import-csv-file').click()">
+                    📥 Restore CSV Backup
+                </button>
                 <input type="file" id="import-csv-file" accept=".csv" style="display:none;" onchange="importFromCSV(event)">
             </div>
         </header>
+
+        <!-- Instant Filter Bar -->
+        <div class="search-bar-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="inventory-search" placeholder="Search product name or barcode..." oninput="handleSearchInput()">
+            <button class="clear-search" id="clear-search-btn" onclick="clearSearch()">✕</button>
+        </div>
 
         <!-- EXPIRING SOON ALERT BANNER -->
         <div id="expiry-alert-banner">
@@ -289,6 +956,13 @@
         </div>
 
         <main id="app-content"></main>
+
+        <!-- Bottom Floating Quick Action Bar -->
+        <div class="floating-dock">
+            <button class="btn btn-primary" onclick="openModal()">➕ New Item</button>
+            <button class="btn btn-emerald" onclick="openAddBatchModal()">📷 Restock</button>
+            <button class="btn btn-consume" onclick="openConsumeModal()">➖ Consume</button>
+        </div>
     </div>
 
     <!-- LOW STOCK MODAL -->
@@ -298,9 +972,7 @@
                 <h2>⚠️ Low Quantity Products (≤5)</h2>
                 <button class="close-btn" onclick="closeLowStockModal()">&times;</button>
             </div>
-            <div class="modal-body" id="low-stock-list">
-                <!-- Dynamically Populated -->
-            </div>
+            <div class="modal-body" id="low-stock-list"></div>
             <div class="modal-actions">
                 <button class="btn btn-primary" onclick="closeLowStockModal()">Close</button>
             </div>
@@ -311,31 +983,31 @@
     <div class="modal-overlay" id="productModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Add Product</h2>
+                <h2>➕ Add New Product</h2>
                 <button class="close-btn" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
                     <label>Barcode Lookup</label>
                     <div class="input-with-btn">
-                        <input type="text" id="new-barcode" placeholder="Scan or type" oninput="checkBarcodeOnline()">
+                        <input type="text" id="new-barcode" placeholder="Scan or type barcode" oninput="checkBarcodeOnline()">
                         <button class="btn btn-warning" onclick="startScanner('addModal')">📷 Scan</button>
                     </div>
                 </div>
                 
                 <div class="form-group">
                     <label>Product Name</label>
-                    <input type="text" id="new-name" class="capitalize" placeholder="Name">
+                    <input type="text" id="new-name" class="capitalize" placeholder="e.g. Fresh Milk 1L">
                 </div>
                 <div class="form-group">
                     <label>Category</label>
                     <select id="new-category" onchange="handleCategoryChange()"></select>
-                    <input type="text" id="new-category-name" class="capitalize" placeholder="New category..." style="display:none; margin-top:8px;">
+                    <input type="text" id="new-category-name" class="capitalize" placeholder="Enter new category..." style="display:none; margin-top:8px;">
                 </div>
                 <div class="form-group">
-                    <label>Image</label>
+                    <label>Product Image</label>
                     <div class="file-upload-wrapper" onclick="document.getElementById('new-file').click()">
-                        📸 Tap to Upload or Paste
+                        📸 Tap to Upload or Paste (Ctrl+V)
                     </div>
                     <input type="file" id="new-file" accept="image/*" style="display:none;" onchange="previewImage(event)">
                     <img id="img-preview" src="" alt="Preview">
@@ -343,8 +1015,8 @@
 
                 <div class="form-group">
                     <label>Expiration Date</label>
-                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; margin-bottom:6px; cursor:pointer; font-size:0.8rem;">
-                        <input type="checkbox" id="new-no-exp" onchange="toggleNoExp('new')"> No Expiration
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; margin-bottom:6px; cursor:pointer; font-size:0.8rem; color: var(--text-main);">
+                        <input type="checkbox" id="new-no-exp" style="width:auto;" onchange="toggleNoExp('new')"> No Expiration
                     </label>
                     <div id="new-date-columns">
                         <input type="text" id="new-exp-date" placeholder="e.g., 12/25/2026">
@@ -352,13 +1024,13 @@
                 </div>
                 
                 <div class="form-group">
-                    <label>Quantity</label>
+                    <label>Initial Quantity</label>
                     <input type="number" id="new-qty" value="1" min="1">
                 </div>
             </div>
             <div class="modal-actions">
-                <button class="btn" style="background:rgba(255,255,255,0.1); color:var(--text-main);" onclick="closeModal()">Cancel</button>
-                <button class="btn btn-primary" onclick="saveNewProduct()">Save</button>
+                <button class="btn btn-ghost" style="flex-direction:row; padding:9px 14px;" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveNewProduct()">Save Product</button>
             </div>
         </div>
     </div>
@@ -367,7 +1039,7 @@
     <div class="modal-overlay" id="editProductModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Edit Product</h2>
+                <h2>✏️ Edit Product</h2>
                 <button class="close-btn" onclick="closeEditModal()">&times;</button>
             </div>
             <div class="modal-body">
@@ -377,7 +1049,7 @@
                     <input type="text" id="edit-barcode" placeholder="Barcode">
                 </div>
                 <div class="form-group">
-                    <label>Name</label>
+                    <label>Product Name</label>
                     <input type="text" id="edit-name" class="capitalize" placeholder="Name">
                 </div>
                 <div class="form-group">
@@ -387,14 +1059,14 @@
                 <div class="form-group">
                     <label>Image</label>
                     <div class="file-upload-wrapper" onclick="document.getElementById('edit-file').click()">
-                        📸 Tap to Change
+                        📸 Tap to Change Image
                     </div>
                     <input type="file" id="edit-file" accept="image/*" style="display:none;" onchange="previewEditImage(event)">
                     <img id="edit-img-preview" src="" alt="Preview">
                 </div>
             </div>
             <div class="modal-actions">
-                <button class="btn" style="background:rgba(255,255,255,0.1); color:var(--text-main);" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-ghost" style="flex-direction:row; padding:9px 14px;" onclick="closeEditModal()">Cancel</button>
                 <button class="btn btn-primary" onclick="saveEditedProduct()">Update</button>
             </div>
         </div>
@@ -404,7 +1076,7 @@
     <div class="modal-overlay" id="addBatchModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Add Stock</h2>
+                <h2>📦 Add Stock</h2>
                 <button class="close-btn" onclick="closeAddBatchModal()">&times;</button>
             </div>
             <div class="modal-body">
@@ -420,8 +1092,8 @@
                 
                 <div class="form-group">
                     <label>Expiration Date</label>
-                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; margin-bottom:6px; font-size:0.8rem;">
-                        <input type="checkbox" id="exist-no-exp" onchange="toggleNoExp('exist')"> No Expiration
+                    <label style="display:flex; align-items:center; gap:6px; font-weight:normal; margin-bottom:6px; font-size:0.8rem; color: var(--text-main);">
+                        <input type="checkbox" id="exist-no-exp" style="width:auto;" onchange="toggleNoExp('exist')"> No Expiration
                     </label>
                     <div id="exist-date-columns">
                         <input type="text" id="exist-exp-date" placeholder="e.g., 12/25/2026">
@@ -429,13 +1101,13 @@
                 </div>
                 
                 <div class="form-group">
-                    <label>Quantity</label>
+                    <label>Quantity to Add</label>
                     <input type="number" id="exist-qty" value="1" min="1">
                 </div>
             </div>
             <div class="modal-actions">
-                <button class="btn" style="background:rgba(255,255,255,0.1); color:var(--text-main);" onclick="closeAddBatchModal()">Cancel</button>
-                <button class="btn btn-primary" onclick="saveExistingBatch()">Add</button>
+                <button class="btn btn-ghost" style="flex-direction:row; padding:9px 14px;" onclick="closeAddBatchModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveExistingBatch()">Add Stock</button>
             </div>
         </div>
     </div>
@@ -444,7 +1116,7 @@
     <div class="modal-overlay" id="consumeModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Consume Stock</h2>
+                <h2>➖ Consume Stock</h2>
                 <button class="close-btn" onclick="closeConsumeModal()">&times;</button>
             </div>
             <div class="modal-body">
@@ -461,17 +1133,17 @@
                 <div class="form-group">
                     <label>Select Batch</label>
                     <select id="consume-batch-select">
-                        <option value="" disabled selected>-- Scan first --</option>
+                        <option value="" disabled selected>-- Scan product first --</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
-                    <label>Quantity</label>
+                    <label>Quantity to Consume</label>
                     <input type="number" id="consume-qty" value="1" min="1">
                 </div>
             </div>
             <div class="modal-actions">
-                <button class="btn" style="background:rgba(255,255,255,0.1); color:var(--text-main);" onclick="closeConsumeModal()">Cancel</button>
+                <button class="btn btn-ghost" style="flex-direction:row; padding:9px 14px;" onclick="closeConsumeModal()">Cancel</button>
                 <button class="btn btn-danger" onclick="confirmConsumeStock()">Consume</button>
             </div>
         </div>
@@ -481,7 +1153,7 @@
     <div class="modal-overlay" id="scannerModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 id="scanner-title">Scan Barcode</h2>
+                <h2 id="scanner-title">📷 Scan Barcode</h2>
                 <button class="close-btn" onclick="closeScanner()">&times;</button>
             </div>
             <div class="modal-body">
@@ -489,15 +1161,15 @@
                     <div id="interactive-reader" style="width:100%;"></div>
                 </div>
                 <div style="text-align: center;">
-                    <button class="btn btn-info" id="flash-btn" style="display:none; margin-bottom: 10px;" onclick="toggleFlash()">🔦 Flash</button>
+                    <button class="btn btn-info" id="flash-btn" style="display:none; margin-bottom: 10px;" onclick="toggleFlash()">🔦 Toggle Flash</button>
                 </div>
-                <p style="text-align:center; color: var(--text-muted); font-size: 0.75rem;">Position inside camera frame</p>
+                <p style="text-align:center; color: var(--text-muted); font-size: 0.75rem;">Align barcode inside the camera frame</p>
             </div>
         </div>
     </div>
 
     <div id="toast">Saved!</div>
-    <div id="receipt-canvas" style="position:fixed; top:-9999px; width:400px; background:#1A1C14; padding:20px; color:#F4F5F0;"></div>
+    <div id="receipt-canvas" style="position:fixed; top:-9999px; width:400px; background:#09090d; padding:22px; color:#f8fafc;"></div>
 
     <script>
         const EMAILJS_PUBLIC_KEY = "s9JVqJECJ6GtFy_70";  
@@ -512,6 +1184,7 @@
         let html5QrcodeScanner = null;
         let currentScannerMode = ""; 
         let torchOn = false;
+        let searchQuery = "";
 
         function getFormattedFileName(prefix, extension) {
             const d = new Date();
@@ -554,14 +1227,13 @@
             const isChecked = document.getElementById(`${mode}-no-exp`).checked;
             const dateColumns = document.getElementById(`${mode}-date-columns`);
             if (isChecked) {
-                dateColumns.style.opacity = '0.3'; dateColumns.style.pointerEvents = 'none';
+                dateColumns.style.opacity = '0.35'; dateColumns.style.pointerEvents = 'none';
                 document.getElementById(`${mode}-exp-date`).value = '';
             } else {
                 dateColumns.style.opacity = '1'; dateColumns.style.pointerEvents = 'auto';
             }
         }
 
-        /* UPDATED EXPIRATION STATUS WITH 1 MONTH (30 DAYS) COUNTDOWN NOTICE */
         function getExpiryStatus(expString) {
             if (expString === 'No Expiry') return { status: 'safe', label: '♾️ No Exp', daysLeft: 9999 };
             const expDate = new Date(expString);
@@ -575,7 +1247,7 @@
             else if (diffDays === 0) return { status: 'danger', label: `⚠️ Exp Today!`, daysLeft: 0 };
             else if (diffDays <= 7) return { status: 'danger', label: `🚨 ${diffDays}d left`, daysLeft: diffDays };
             else if (diffDays <= 30) return { status: 'warning', label: `⏳ ${diffDays}d left`, daysLeft: diffDays };
-            else return { status: 'safe', label: `🗓️ Exp: ${expString}`, daysLeft: diffDays };
+            else return { status: 'safe', label: `🗓️ ${expString}`, daysLeft: diffDays };
         }
 
         function checkLogin() {
@@ -649,6 +1321,21 @@
             renderApp();
         }
 
+        function handleSearchInput() {
+            const input = document.getElementById('inventory-search');
+            const clearBtn = document.getElementById('clear-search-btn');
+            searchQuery = input.value.trim().toLowerCase();
+            clearBtn.style.display = searchQuery ? 'flex' : 'none';
+            renderApp();
+        }
+
+        function clearSearch() {
+            document.getElementById('inventory-search').value = '';
+            searchQuery = '';
+            document.getElementById('clear-search-btn').style.display = 'none';
+            renderApp();
+        }
+
         function openLowStockModal() {
             const listContainer = document.getElementById('low-stock-list');
             listContainer.innerHTML = '';
@@ -659,14 +1346,16 @@
                     let totalQty = item.batches.reduce((sum, b) => sum + b.qty, 0);
                     if (totalQty <= 5) {
                         lowStockCount++;
-                        let statusText = totalQty === 0 ? '<span style="color:#ff4757; font-weight:700;">OUT OF STOCK</span>' : `<span style="color:#f1c40f; font-weight:700;">${totalQty} remaining</span>`;
+                        let statusText = totalQty === 0
+                            ? '<span style="color:#ff4d6d; font-weight:700;">OUT OF STOCK</span>'
+                            : `<span style="color:#fbbf24; font-weight:700;">${totalQty} remaining</span>`;
                         listContainer.innerHTML += `
                             <div class="low-qty-item">
                                 <div>
-                                    <div style="font-weight:600; font-size:0.9rem;">${item.name}</div>
-                                    <div style="font-size:0.75rem; color:var(--text-muted);">Category: ${group.category}</div>
+                                    <div style="font-weight:600; font-size:0.88rem; color:var(--text-main);">${item.name}</div>
+                                    <div style="font-size:0.74rem; color:var(--text-muted);">Category: ${group.category}</div>
                                 </div>
-                                <div style="font-size:0.85rem; text-align:right;">${statusText}</div>
+                                <div style="font-size:0.82rem; text-align:right;">${statusText}</div>
                             </div>
                         `;
                     }
@@ -674,7 +1363,7 @@
             });
 
             if (lowStockCount === 0) {
-                listContainer.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:0.85rem;">No products with low stock (≤5) found.</div>';
+                listContainer.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">All products are well stocked! ✨</div>';
             }
 
             document.getElementById('lowStockModal').classList.add('active');
@@ -684,7 +1373,27 @@
             document.getElementById('lowStockModal').classList.remove('active');
         }
 
+        function updateHeaderStats() {
+            let totalSkus = 0;
+            let totalUnits = 0;
+            let lowStockItems = 0;
+
+            inventoryData.forEach(group => {
+                group.items.forEach(item => {
+                    totalSkus++;
+                    const qty = item.batches.reduce((sum, b) => sum + b.qty, 0);
+                    totalUnits += qty;
+                    if (qty <= 5) lowStockItems++;
+                });
+            });
+
+            document.getElementById('stat-total-skus').innerText = totalSkus;
+            document.getElementById('stat-total-units').innerText = totalUnits;
+            document.getElementById('stat-low-stock').innerText = lowStockItems;
+        }
+
         function renderApp() {
+            updateHeaderStats();
             const container = document.getElementById('app-content');
             const openCategoryIndexes = [];
             document.querySelectorAll('.category-content').forEach((content, index) => {
@@ -698,68 +1407,96 @@
             let urgentCount = 0;
 
             if (inventoryData.length === 0) {
-                container.innerHTML = '<div style="text-align:center; padding: 30px; font-size:0.9rem; color: var(--text-muted);">No products yet.</div>';
+                container.innerHTML = `
+                    <div class="glass" style="text-align:center; padding: 36px 20px; border-style: dashed;">
+                        <div style="font-size: 2rem; margin-bottom: 8px;">📦</div>
+                        <div style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);">Inventory is Empty</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Tap <b>+ Add Product</b> to start tracking stock.</div>
+                    </div>`;
                 alertBanner.style.display = 'none';
                 populateCategorySelect();
                 return;
             }
 
+            let visibleCategories = 0;
+
             inventoryData.forEach((categoryGroup, index) => {
+                // Collect expiry alerts across all items regardless of search filter
+                categoryGroup.items.forEach(item => {
+                    item.batches.forEach(b => {
+                        let status = getExpiryStatus(b.exp);
+                        if (status.daysLeft <= 30) {
+                            urgentCount++;
+                            alertList.innerHTML += `<div>• <b>${item.name}</b> (${b.qty} pcs) — <span style="color:#ff6b81; font-weight:600;">${status.label}</span></div>`;
+                        }
+                    });
+                });
+
+                const filteredItems = searchQuery
+                    ? categoryGroup.items.filter(item =>
+                        item.name.toLowerCase().includes(searchQuery) ||
+                        (item.barcode && item.barcode.toLowerCase().includes(searchQuery)) ||
+                        categoryGroup.category.toLowerCase().includes(searchQuery)
+                      )
+                    : categoryGroup.items;
+
+                if (searchQuery && filteredItems.length === 0) return;
+                visibleCategories++;
+
                 const section = document.createElement('div');
                 section.className = 'category-section glass';
-                const isOpen = openCategoryIndexes.includes(index);
+                const isOpen = searchQuery ? true : openCategoryIndexes.includes(index);
                 const displayStyle = isOpen ? 'block' : 'none';
                 const rotationStyle = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
 
                 const headerHTML = `
                     <div class="category-header" onclick="toggleCategory(${index})">
                         <div class="category-title">
-                            <span>📁 ${categoryGroup.category}</span>
-                            <span class="badge">${categoryGroup.items.length}</span>
-                            <button class="btn-delete" style="margin-left: 10px;" onclick="event.stopPropagation(); deleteCategory(${index})">🗑️</button>
+                            <span style="color:var(--primary);">▸</span>
+                            <span>${categoryGroup.category}</span>
+                            <span class="badge">${filteredItems.length}</span>
                         </div>
-                        <div class="category-icon" id="icon-${index}" style="transform: ${rotationStyle}; transition: 0.3s; color: var(--primary);">▼</div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button class="btn-icon-sm del" onclick="event.stopPropagation(); deleteCategory(${index})" title="Delete Category">🗑️</button>
+                            <div class="category-icon" id="icon-${index}" style="transform: ${rotationStyle}; transition: transform 0.3s var(--ease-spring); color: var(--primary); font-size:0.8rem;">▼</div>
+                        </div>
                     </div>
                 `;
 
                 let gridHTML = `<div class="category-content" id="content-${index}" style="display:${displayStyle};"><div class="grid">`;
-                categoryGroup.items.forEach(item => { 
-                    gridHTML += renderProductCard(item); 
-                    item.batches.forEach(b => {
-                        let status = getExpiryStatus(b.exp);
-                        /* NOTICE CLIENT 1 MONTH (30 DAYS) BEFORE EXPIRATION */
-                        if (status.daysLeft <= 30) {
-                            urgentCount++;
-                            alertList.innerHTML += `<div>• <b>${item.name}</b> (${b.qty} pcs) — <span style="color:#d63031; font-weight:600;">${status.label}</span></div>`;
-                        }
-                    });
+                filteredItems.forEach((item, cardIdx) => { 
+                    gridHTML += renderProductCard(item, cardIdx); 
                 });
                 gridHTML += `</div></div>`;
                 section.innerHTML = headerHTML + gridHTML;
                 container.appendChild(section);
             });
 
+            if (searchQuery && visibleCategories === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 30px; font-size:0.85rem; color: var(--text-muted);">No matching products for "<b>${searchQuery}</b>".</div>`;
+            }
+
             alertBanner.style.display = urgentCount > 0 ? 'block' : 'none';
             populateCategorySelect();
         }
 
-        function renderProductCard(item) {
+        function renderProductCard(item, idx = 0) {
             let batchesHTML = '';
             let totalQty = item.batches.reduce((sum, b) => sum + b.qty, 0);
-            let outOfStockBadge = totalQty === 0 
-                ? `<div style="margin-top: 2px;"><span style="background: #ff4757; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700;">OUT OF STOCK</span></div>` 
-                : (totalQty <= 5 ? `<div style="margin-top: 2px;"><span style="background: #f1c40f; color: #1A1C14; padding: 2px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700;">LOW STOCK (${totalQty})</span></div>` : '');
+            let stockStatusTag = totalQty === 0 
+                ? `<span class="stock-tag out">OUT OF STOCK</span>` 
+                : (totalQty <= 5 ? `<span class="stock-tag low">LOW (${totalQty})</span>` : '');
 
             item.batches.forEach((batch) => {
                 const expStatus = getExpiryStatus(batch.exp);
                 let badgeClass = batch.exp === 'No Expiry' ? 'no-exp' : (expStatus.status === 'expired' || expStatus.status === 'danger' ? 'exp-danger' : (expStatus.status === 'warning' ? 'exp-warning' : ''));
-                const expDisplayText = batch.exp === 'No Expiry' ? 'No Exp' : `${expStatus.label}`;
+                const expDisplayText = batch.exp === 'No Expiry' ? '♾️ No Exp' : `${expStatus.label}`;
 
                 batchesHTML += `
                     <div class="batch-item ${badgeClass}">
                         <span class="batch-exp">${expDisplayText}</span>
                         <div class="controls">
-                            <button class="btn-qty" onclick="updateBatchQty('${item.id}', '${batch.exp}', -1)">-</button>
+                            <button class="btn-qty" onclick="updateBatchQty('${item.id}', '${batch.exp}', -1)">−</button>
                             <span class="qty-display">${batch.qty}</span>
                             <button class="btn-qty" onclick="updateBatchQty('${item.id}', '${batch.exp}', 1)">+</button>
                         </div>
@@ -767,19 +1504,19 @@
                 `;
             });
             return `
-                <div class="card">
-                    <div class="card-img-wrapper"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
-                    <div class="card-content">
-                        <div class="card-header-row">
-                            <h3 class="card-title">${item.name}</h3>
-                            <div style="display: flex; gap: 4px;">
-                                <button class="btn-delete" style="background: rgba(229, 193, 88, 0.1); color: var(--primary); border-color: rgba(229, 193, 88, 0.2); padding: 2px 6px;" onclick="openEditModal('${item.id}')">✏️</button>
-                                <button class="btn-delete" style="padding: 2px 6px;" onclick="deleteProduct('${item.id}')">🗑️</button>
-                            </div>
+                <div class="card" style="animation-delay: ${Math.min(idx * 0.04, 0.3)}s;">
+                    <div class="card-img-wrapper">
+                        <img src="${item.img}" alt="${item.name}" loading="lazy">
+                        <div class="card-floating-actions">
+                            <button class="btn-icon-sm" style="padding:2px 5px; font-size:0.65rem;" onclick="openEditModal('${item.id}')">✏️</button>
+                            <button class="btn-icon-sm del" style="padding:2px 5px; font-size:0.65rem;" onclick="deleteProduct('${item.id}')">🗑️</button>
                         </div>
-                        <div style="margin-bottom: 8px; display: flex; flex-direction: column;">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.name}</h3>
+                        <div class="meta-tags">
                             ${item.barcode ? `<span class="barcode-badge">🏷️ ${item.barcode}</span>` : ''}
-                            ${outOfStockBadge}
+                            ${stockStatusTag}
                         </div>
                         <div class="batch-list">${batchesHTML}</div>
                     </div>
@@ -854,7 +1591,7 @@
                 category = newCatName; 
             }
 
-            let finalImage = base64ImageString || "data:image/svg+xml;base64," + btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" style="background:%23262A1E"><text x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="60" font-weight="bold" fill="%23A8AE9D">${name.charAt(0).toUpperCase()}</text></svg>`);
+            let finalImage = base64ImageString || "data:image/svg+xml;base64," + btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" style="background:%23181820"><text x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="80" font-weight="bold" fill="%23ff1e42">${name.charAt(0).toUpperCase()}</text></svg>`);
             const newItem = { id: 'item_' + Date.now(), barcode: barcode, name: name, batches: [{ exp: formattedDate, qty: qty }], img: finalImage };
 
             let catGroup = inventoryData.find(g => g.category.toLowerCase() === category.toLowerCase());
@@ -939,11 +1676,11 @@
             for (let group of inventoryData) {
                 let item = group.items.find(i => i.barcode === barcode);
                 if (item) {
-                    nameDisplay.innerHTML = `✅ Found: <span style="color:var(--primary);">${item.name}</span>`;
+                    nameDisplay.innerHTML = `✅ Found: <span style="color:#fff;">${item.name}</span>`;
                     nameDisplay.style.color = 'var(--success)'; idInput.value = item.id; return;
                 }
             }
-            nameDisplay.innerText = `❌ Not found.`; nameDisplay.style.color = 'var(--danger)';
+            nameDisplay.innerText = `❌ Product not found.`; nameDisplay.style.color = 'var(--danger)';
         }
 
         function openAddBatchModal() { document.getElementById('addBatchModal').classList.add('active'); }
@@ -982,7 +1719,7 @@
             document.getElementById('consumeModal').classList.remove('active');
             document.getElementById('consume-barcode').value = ""; document.getElementById('consume-product-name').innerText = "";
             document.getElementById('consume-item-id').value = ""; document.getElementById('consume-qty').value = "1";
-            document.getElementById('consume-batch-select').innerHTML = '<option value="" disabled selected>-- Scan first --</option>';
+            document.getElementById('consume-batch-select').innerHTML = '<option value="" disabled selected>-- Scan product first --</option>';
         }
 
         function checkConsumeBarcode() {
@@ -990,19 +1727,19 @@
             const nameDisplay = document.getElementById('consume-product-name');
             const idInput = document.getElementById('consume-item-id');
             const batchSelect = document.getElementById('consume-batch-select');
-            idInput.value = ''; batchSelect.innerHTML = '<option value="" disabled selected>-- Select --</option>';
+            idInput.value = ''; batchSelect.innerHTML = '<option value="" disabled selected>-- Select Batch --</option>';
             if (barcode.length < 3) { nameDisplay.innerText = ''; return; }
 
             for (let group of inventoryData) {
                 let item = group.items.find(i => i.barcode === barcode);
                 if (item) {
-                    nameDisplay.innerHTML = `✅ Found: <span style="color:var(--primary);">${item.name}</span>`;
+                    nameDisplay.innerHTML = `✅ Found: <span style="color:#fff;">${item.name}</span>`;
                     nameDisplay.style.color = 'var(--success)'; idInput.value = item.id;
                     item.batches.forEach(b => { batchSelect.innerHTML += `<option value="${b.exp}">Exp: ${b.exp} (Avail: ${b.qty})</option>`; });
                     return;
                 }
             }
-            nameDisplay.innerText = `❌ Not found.`; nameDisplay.style.color = 'var(--danger)';
+            nameDisplay.innerText = `❌ Product not found.`; nameDisplay.style.color = 'var(--danger)';
         }
 
         function confirmConsumeStock() {
@@ -1050,7 +1787,7 @@
         }
 
         function deleteCategory(idx) {
-            if (confirm(`Delete category?`)) { inventoryData.splice(idx, 1); autoSaveData(); }
+            if (confirm(`Delete category and all items inside it?`)) { inventoryData.splice(idx, 1); autoSaveData(); }
         }
 
         function openModal() { document.getElementById('productModal').classList.add('active'); }
@@ -1068,7 +1805,7 @@
             if(!select) return;
             select.innerHTML = '<option value="" disabled selected>Select Category</option>';
             inventoryData.forEach(g => { select.innerHTML += `<option value="${g.category}">${g.category}</option>`; });
-            select.innerHTML += `<option value="add_new_category" style="font-weight:bold; color:var(--primary);">➕ Add New...</option>`;
+            select.innerHTML += `<option value="add_new_category" style="font-weight:bold; color:#ff4d6d;">➕ Add New Category...</option>`;
             handleCategoryChange(); 
         }
         
@@ -1140,11 +1877,11 @@
                             const ctx = canvas.getContext('2d');
                             const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
                             const x = (canvas.width / 2) - (img.width / 2) * scale; const y = (canvas.height / 2) - (img.height / 2) * scale;
-                            ctx.fillStyle = "#262A1E"; ctx.fillRect(0, 0, 400, 400); ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+                            ctx.fillStyle = "#181820"; ctx.fillRect(0, 0, 400, 400); ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
                             const b64 = canvas.toDataURL('image/jpeg', 0.8);
                             if (isAdd) { base64ImageString = b64; document.getElementById('img-preview').src = b64; document.getElementById('img-preview').style.display = 'block'; }
                             else { editBase64ImageString = b64; document.getElementById('edit-img-preview').src = b64; document.getElementById('edit-img-preview').style.display = 'block'; }
-                            showToast("Pasted! 📋");
+                            showToast("Image Pasted! 📋");
                         };
                         img.src = ev.target.result;
                     };
@@ -1155,39 +1892,39 @@
 
         function showToast(msg) {
             const t = document.getElementById("toast"); t.innerText = msg; t.classList.add("show");
-            setTimeout(() => t.classList.remove("show"), 2000);
+            setTimeout(() => t.classList.remove("show"), 2200);
         }
 
         function generateReceipt() {
             const rDiv = document.getElementById('receipt-canvas'); const now = new Date();
             const nickname = localStorage.getItem('inventoryNickname') || 'Admin';
-            let html = `<div style="text-align:center; border-bottom:2px dashed #E5C158; padding-bottom:15px; margin-bottom:15px;">
-                <h2 style="margin:0; font-size:22px; color:#E5C158;">${nickname}'s Inventory</h2>
-                <p style="margin:4px 0 0 0; color:#A8AE9D; font-size:12px;">${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p></div>`;
+            let html = `<div style="text-align:center; border-bottom:2px dashed #ff1e42; padding-bottom:15px; margin-bottom:15px;">
+                <h2 style="margin:0; font-size:21px; color:#ff1e42;">${nickname}'s Inventory</h2>
+                <p style="margin:4px 0 0 0; color:#94a3b8; font-size:12px;">${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p></div>`;
             inventoryData.forEach(g => {
                 if(g.items.length===0) return;
-                html += `<div style="margin-top:15px; font-weight:700; border-bottom:1px solid rgba(255,255,255,0.1); font-size:16px; padding-bottom:4px;">${g.category}</div>`;
+                html += `<div style="margin-top:15px; font-weight:700; border-bottom:1px solid rgba(255,255,255,0.12); font-size:15px; padding-bottom:4px; color:#ff6b81;">${g.category}</div>`;
                 g.items.forEach(i => {
                     let tQty = i.batches.reduce((s,b)=>s+b.qty,0);
-                    let sLbl = tQty===0 ? `<span style="color:#ff4757; font-size:11px;">[OUT]</span>` : '';
+                    let sLbl = tQty===0 ? `<span style="color:#ff1e42; font-size:11px;">[OUT]</span>` : '';
                     let bStrs = i.batches.map(b => b.exp==='No Expiry'?`${b.qty}p (No Exp)`:`${b.qty}p (Exp: ${b.exp})`).join('<br>');
                     html += `<div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
-                        <img src="${i.img}" style="width:40px; height:40px; border-radius:6px; object-fit:cover;" ${i.img.startsWith('data:')?'':'crossorigin="anonymous"'}>
-                        <div style="font-size:13px; font-weight:600;">${i.name} <span style="font-size:11px; color:#A8AE9D;">(Tot: ${tQty})</span> ${sLbl}
-                        <div style="font-size:11px; color:#A8AE9D;">${bStrs}</div></div></div>`;
+                        <img src="${i.img}" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:1px solid rgba(255,255,255,0.1);" ${i.img.startsWith('data:')?'':'crossorigin="anonymous"'}>
+                        <div style="font-size:13px; font-weight:600;">${i.name} <span style="font-size:11px; color:#94a3b8;">(Tot: ${tQty})</span> ${sLbl}
+                        <div style="font-size:11px; color:#94a3b8;">${bStrs}</div></div></div>`;
                 });
             });
-            rDiv.innerHTML = html; showToast("Generating... ⏳");
+            rDiv.innerHTML = html; showToast("Generating Receipt... ⏳");
             setTimeout(() => {
-                html2canvas(rDiv, { backgroundColor: '#1A1C14', scale: 2, useCORS: true }).then(c => {
+                html2canvas(rDiv, { backgroundColor: '#09090d', scale: 2, useCORS: true }).then(c => {
                     const l = document.createElement('a'); l.download = getFormattedFileName("Inventory", "png");
-                    l.href = c.toDataURL("image/png"); l.click(); rDiv.innerHTML = ''; showToast("Downloaded! 🧾");
+                    l.href = c.toDataURL("image/png"); l.click(); rDiv.innerHTML = ''; showToast("Receipt Downloaded! 🧾");
                 });
             }, 800);
         }
 
         function exportToCSV() {
-            if(inventoryData.length===0) return alert("No data!");
+            if(inventoryData.length===0) return alert("No data to export!");
             let csv = "Category,ItemID,Barcode,Name,Expiry,Quantity,Image\n";
             inventoryData.forEach(g => {
                 let cat = g.category.replace(/"/g, '""');
@@ -1197,7 +1934,7 @@
                 });
             });
             const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            link.download = getFormattedFileName("Inventory", "csv"); link.click(); showToast("Exported! 📤");
+            link.download = getFormattedFileName("Inventory", "csv"); link.click(); showToast("CSV Exported! 📤");
         }
 
         function importFromCSV(e) {
